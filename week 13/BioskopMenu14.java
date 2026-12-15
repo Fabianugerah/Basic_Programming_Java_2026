@@ -47,13 +47,13 @@ public class BioskopMenu14 {
                     int kolom = sc.nextInt();
                     sc.nextLine();
 
-                    // Pertanyaan 3: cek rentang baris dan kolom
+                    // Pertanyaan 3: Cek rentang baris dan kolom
                     if (baris < 1 || baris > penonton.length) {
                         System.out.println("Baris tidak tersedia. Pilih baris 1 sampai " + penonton.length + ".");
                     } else if (kolom < 1 || kolom > penonton[baris - 1].length) {
                         System.out.println("Kolom tidak tersedia. Pilih kolom 1 sampai " + penonton[baris - 1].length + ".");
                     } else if (penonton[baris - 1][kolom - 1] != null) {
-                        // Pertanyaan 4: kursi sudah terisi
+                        // Pertanyaan 4: Kursi sudah terisi
                         System.out.println("Kursi (" + baris + "," + kolom + ") sudah terisi oleh "
                                 + penonton[baris - 1][kolom - 1] + ". Pilih kursi lain.");
                     } else {
@@ -64,7 +64,7 @@ public class BioskopMenu14 {
                 }
 
             } else if (pilihan == 2) {
-                // Pertanyaan 5: kursi kosong ditampilkan sebagai ***
+                // Pertanyaan 5: Kursi kosong ditampilkan sebagai ***
                 System.out.println("--- Daftar Penonton ---");
                 for (int i = 0; i < penonton.length; i++) {
                     System.out.print("Baris " + (i + 1) + ": ");

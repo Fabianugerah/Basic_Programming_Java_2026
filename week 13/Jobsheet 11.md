@@ -266,7 +266,7 @@ public class BioskopWithScanner14 {
 }
 ```
 
-**BioskopMenu14.java:** (modifikasi Pertanyaan 2 sampai 5)
+**BioskopMenu14.java:**
 
 ```java
 import java.util.Scanner;
@@ -318,13 +318,13 @@ public class BioskopMenu14 {
                     int kolom = sc.nextInt();
                     sc.nextLine();
 
-                    // Pertanyaan 3: cek rentang baris dan kolom
+                    // Pertanyaan 3: Cek rentang baris dan kolom
                     if (baris < 1 || baris > penonton.length) {
                         System.out.println("Baris tidak tersedia. Pilih baris 1 sampai " + penonton.length + ".");
                     } else if (kolom < 1 || kolom > penonton[baris - 1].length) {
                         System.out.println("Kolom tidak tersedia. Pilih kolom 1 sampai " + penonton[baris - 1].length + ".");
                     } else if (penonton[baris - 1][kolom - 1] != null) {
-                        // Pertanyaan 4: kursi sudah terisi
+                        // Pertanyaan 4: Kursi sudah terisi
                         System.out.println("Kursi (" + baris + "," + kolom + ") sudah terisi oleh "
                                 + penonton[baris - 1][kolom - 1] + ". Pilih kursi lain.");
                     } else {
@@ -335,7 +335,7 @@ public class BioskopMenu14 {
                 }
 
             } else if (pilihan == 2) {
-                // Pertanyaan 5: kursi kosong ditampilkan sebagai ***
+                // Pertanyaan 5: Kursi kosong ditampilkan sebagai ***
                 System.out.println("--- Daftar Penonton ---");
                 for (int i = 0; i < penonton.length; i++) {
                     System.out.print("Baris " + (i + 1) + ": ");
@@ -389,13 +389,21 @@ public class BioskopMenu14 {
 - **Pertanyaan 1:** Apakah pengisian elemen array dari Scanner harus dilakukan secara berurutan mulai dari indeks ke-0? Jelaskan!
   - **Jawab:** Tidak harus. Posisi elemen ditentukan oleh nomor baris dan kolom yang dimasukkan pengguna, sehingga pengguna dapat mengisi kursi mana pun lebih dulu. Pada contoh sesi, kursi (1,2) terisi sementara kursi (1,1) masih kosong.
 
-- **Pertanyaan 2:** Modifikasi program agar menampilkan menu (1 Input data penonton, 2 Tampilkan daftar penonton, 3 Exit).
+- **Pertanyaan 2:** Modifikasi program agar menampilkan menu berikut:
+
+    | Menu | Fungsi |
+    | :-: | :-: |
+    | 1 | Input data penonton |
+    | 2 | Tampilkan daftar penonton |
+    | 3 | Exit |
+
   - **Jawab:** Perulangan `while (pilihan != 3)` menampilkan menu pada setiap putaran, lalu `if / else if` menjalankan input data (pilihan 1) atau menampilkan daftar penonton (pilihan 2). Program berhenti saat pilihan 3 (lihat `BioskopMenu14.java`).
 
 - **Pertanyaan 3:** Modifikasi program untuk menangani nomor baris atau kolom yang tidak tersedia (misalnya baris 7 atau kolom 0).
   - **Jawab:** Sebelum mengisi array, program memeriksa `baris < 1 || baris > penonton.length` untuk baris, lalu `kolom < 1 || kolom > penonton[baris - 1].length` untuk kolom. Pemeriksaan baris dilakukan lebih dulu karena `penonton[baris - 1]` baru aman diakses jika baris valid. Jika tidak valid, program menampilkan pesan dan meminta input ulang.
 
 - **Pertanyaan 4:** Pada menu 1, tampilkan peringatan jika kursi yang dipilih sudah terisi penonton lain, lalu minta baris dan kolom kembali.
+**Petunjuk:** Kursi terisi dapat dicek dengan `penonton[baris - 1][kolom - 1] != null`. Pengecekan rentang juga perlu dilakukan terhadap `penonton.length` untuk baris, dan `penonton[baris - 1].length` untuk kolom.
   - **Jawab:** Setelah baris dan kolom dinyatakan valid, program memeriksa `penonton[baris - 1][kolom - 1] != null`. Jika benar, kursi sudah terisi sehingga ditampilkan peringatan beserta nama penghuninya, dan perulangan input baris dan kolom diulang sampai data berhasil disimpan.
 
 - **Pertanyaan 5:** Pada menu 2, jika sebuah kursi kosong (`null`), tampilkan `***` sebagai pengganti `null`.
@@ -487,7 +495,7 @@ public class Numbers14 {
 | Uji | Perintah | Status Eksekusi |
 | :-: | :-: | :-- |
 | 1 | `Arrays.toString(myNumbers[i])` untuk tiap baris | `[0, 0, 0, 0, 0]`, `[0, 0, 0]`, `[0]` |
-| 2 | `Arrays.toString(myNumbers)` | `[[I@159f197, [I@78aab498, [I@5dd6264]` (nilai setelah `@` berbeda di tiap komputer) |
+| 2 | `Arrays.toString(myNumbers)` | `[[I@159f197, [I@78aab498, [I@5dd6264]` |
 | 3 | `Arrays.deepToString(myNumbers)` | `[[0, 0, 0, 0, 0], [0, 0, 0], [0]]` |
 | 4 | Panjang setiap baris | 5, 3, 1 |
 | 5 | `myNumbers[0] = new int[7]` | `myNumbers.length` = 3, `myNumbers[0].length` = 7 |
@@ -507,7 +515,7 @@ public class Numbers14 {
   - **Jawab:** `deepToString()` menghasilkan `[[0, 0, 0, 0, 0], [0, 0, 0], [0]]`, yaitu seluruh isi dalam satu baris, sedangkan Kode 16 mencetak satu baris array per perintah di dalam perulangan. `deepToString()` diperlukan karena menelusuri array bertingkat secara rekursif, sehingga isi array di dalam array ikut tampil.
 
 - **Pertanyaan 4:** Apa nilai default untuk elemen array dengan tipe data `int`?
-  - **Jawab:** `0`.
+  - **Jawab:** Nilai default untuk elemen array dengan tipe data `int` adalah `0`.
 
 - **Pertanyaan 5:** Tambahkan kode untuk menampilkan panjang setiap baris.
 
@@ -579,7 +587,7 @@ public class SIAKAD14 {
 }
 ```
 
-**SIAKADDinamis14.java:** (modifikasi Pertanyaan 1)
+**SIAKADDinamis14.java:**
 
 ```java
 import java.util.Scanner;
@@ -672,6 +680,7 @@ Program harus:
   - menampilkan nilai rata-rata untuk setiap responden;
   - menampilkan nilai rata-rata untuk setiap pertanyaan;
   - menampilkan nilai rata-rata secara keseluruhan.
+**Catatan Konsep:** jumlah responden dan pertanyaan sebaiknya disimpan dalam konstanta, misalnya `final int JUMLAH_RESPONDEN = 10;`. Dengan begitu, setiap perulangan dapat memakai batas yang sama dan mudah diubah.
 
 ### 3.1 Tugas 1: Survei 10 Responden dan 6 Pertanyaan
 
