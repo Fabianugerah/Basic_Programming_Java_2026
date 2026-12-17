@@ -13,16 +13,15 @@ public class Internet14 {
         if (jumlahBerhasil == 0) {
             return 0;
         }
-
         return total / jumlahBerhasil;
     }
 
     public static String tentukanStatus(double rataRata) {
         if (rataRata >= 20) {
             return "LAYAK";
+        } else {
+            return "TIDAK LAYAK";
         }
-
-        return "TIDAK LAYAK";
     }
 
     public static void main(String[] args) {
@@ -42,10 +41,10 @@ public class Internet14 {
         double rataRata = hitungRataRata(hasilUji, jumlahGagal);
         String status = tentukanStatus(rataRata);
 
-        System.out.println();
-        System.out.println("Jumlah uji gagal : " + jumlahGagal);
-        System.out.println("Rata-rata uji berhasil : " + rataRata + " Mbps");
-        System.out.println("Status : " + status);
+        System.out.println("==============================");
+        System.out.println("Jumlah uji gagal: " + jumlahGagal);
+        System.out.println("Rata-rata uji berhasil: " + rataRata + " Mbps");
+        System.out.println("Status: " + status);
 
         sc.close();
     }

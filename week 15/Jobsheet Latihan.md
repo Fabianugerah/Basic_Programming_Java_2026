@@ -23,13 +23,16 @@ Berikut adalah tujuan pelaksanaan praktikum pada bab ini:
 Berikut adalah daftar tugas yang dikerjakan pada Jobsheet ini:
 
 - [x] **Tugas 1: Evaluasi Kecepatan Internet Satu Pelanggan**
-Program menerima 5 hasil uji kecepatan (Mbps) ke dalam array 1 dimensi, menghitung jumlah uji gagal (nilai 0), menghitung rata-rata uji yang berhasil, lalu menentukan status LAYAK jika rata-rata ≥ 20, selain itu TIDAK LAYAK. Perhitungan rata-rata dan penentuan status dipisah ke dalam function `hitungRataRata` dan `tentukanStatus`. Simpan dengan nama file: **Internet14.java**.
+Program menerima 5 hasil uji kecepatan (Mbps) ke dalam array 1 dimensi, menghitung jumlah uji gagal (nilai 0), menghitung rata-rata uji yang berhasil, lalu menentukan status LAYAK jika rata-rata ≥ 20, selain itu TIDAK LAYAK. Perhitungan rata-rata dan penentuan status dipisah ke dalam function `hitungRataRata` dan `tentukanStatus`.
+Simpan dengan nama file: **Internet14.java**.
 
 - [x] **Tugas 2: Rekap Jam Kerja Beberapa Pegawai**
-Program menerima jumlah pegawai di awal, lalu nama dan jam kerja hari 1 sampai 5 tiap pegawai ke dalam array 2 dimensi `[jumlah pegawai][5]` (jam harus 0–12). Ditampilkan jam terbanyak per hari dan status LEMBUR (total > 40) untuk tiap pegawai, serta total jam seluruh pegawai per hari dan hari dengan total tertinggi. Memakai function `cariJamTerbanyak` dan `tentukanStatusLembur`. Simpan dengan nama file: **Pegawai_14.java**.
+Program menerima jumlah pegawai di awal, lalu nama dan jam kerja hari 1 sampai 5 tiap pegawai ke dalam array 2 dimensi `[jumlah pegawai][5]` (jam harus 0–12). Ditampilkan jam terbanyak per hari dan status LEMBUR (total > 40) untuk tiap pegawai, serta total jam seluruh pegawai per hari dan hari dengan total tertinggi. Memakai function `cariJamTerbanyak` dan `tentukanStatusLembur`.
+Simpan dengan nama file: **Pegawai14.java**.
 
 - [x] **Tugas 3: Rekap Nilai Mahasiswa Menggunakan Function**
-Program menerima data mahasiswa secara berulang selama dijawab `y` pada pertanyaan "Tambah mahasiswa? (y/t):". Nilai Akhir = 35% Kuis + 15% UTS + 30% UAS + 20% rata-rata Tugas, status LULUS jika NA > 50. Memakai function `hitungNilaiAkhir` dan `tentukanStatus`, lalu menampilkan jumlah mahasiswa, jumlah lulus, dan jumlah tidak lulus. Simpan dengan nama file: **NilaiMhs14.java**.
+Program menerima data mahasiswa secara berulang selama dijawab `y` pada pertanyaan "Tambah mahasiswa? (y/t):". Nilai Akhir = 35% Kuis + 15% UTS + 30% UAS + 20% rata-rata Tugas, status LULUS jika NA > 50. Memakai function `hitungNilaiAkhir` dan `tentukanStatus`, lalu menampilkan jumlah mahasiswa, jumlah lulus, dan jumlah tidak lulus.
+Simpan dengan nama file: **NilaiMhs14.java**.
 
 ### 2.1 Tugas 1: Evaluasi Kecepatan Internet Satu Pelanggan
 
@@ -42,7 +45,6 @@ import java.util.Scanner;
 
 public class Internet14 {
 
-    // Menghitung rata-rata kecepatan dari uji yang berhasil saja
     public static double hitungRataRata(double[] hasilUji, int jumlahGagal) {
         double total = 0;
         int jumlahBerhasil = hasilUji.length - jumlahGagal;
@@ -57,7 +59,6 @@ public class Internet14 {
         return total / jumlahBerhasil;
     }
 
-    // Menentukan status berdasarkan rata-rata
     public static String tentukanStatus(double rataRata) {
         if (rataRata >= 20) {
             return "LAYAK";
@@ -84,9 +85,9 @@ public class Internet14 {
         String status = tentukanStatus(rataRata);
 
         System.out.println("==============================");
-        System.out.println("Jumlah uji gagal     : " + jumlahGagal);
+        System.out.println("Jumlah uji gagal: " + jumlahGagal);
         System.out.println("Rata-rata uji berhasil: " + rataRata + " Mbps");
-        System.out.println("Status               : " + status);
+        System.out.println("Status: " + status);
 
         sc.close();
     }
@@ -118,7 +119,6 @@ import java.util.Scanner;
 
 public class Pegawai_14 {
 
-    // Mengembalikan jam kerja terbanyak dalam sehari dari satu pegawai
     public static int cariJamTerbanyak(int[] jamKerja) {
         int maks = jamKerja[0];
         for (int i = 1; i < jamKerja.length; i++) {
@@ -129,7 +129,6 @@ public class Pegawai_14 {
         return maks;
     }
 
-    // LEMBUR jika total jam kerja > 40
     public static String tentukanStatusLembur(int totalJam) {
         if (totalJam > 40) {
             return "LEMBUR";
@@ -143,7 +142,7 @@ public class Pegawai_14 {
 
         System.out.print("Masukkan jumlah pegawai: ");
         int jumlahPegawai = sc.nextInt();
-        sc.nextLine(); // buang sisa newline
+        sc.nextLine();
 
         if (jumlahPegawai < 1) {
             System.out.println("Jumlah pegawai minimal 1.");
@@ -154,7 +153,6 @@ public class Pegawai_14 {
         String[] nama = new String[jumlahPegawai];
         int[][] jam = new int[jumlahPegawai][5];
 
-        // Input data
         for (int i = 0; i < jumlahPegawai; i++) {
             System.out.println("--- Pegawai ke-" + (i + 1) + " ---");
             System.out.print("Nama: ");
@@ -171,10 +169,9 @@ public class Pegawai_14 {
                 } while (nilai < 0 || nilai > 12);
                 jam[i][j] = nilai;
             }
-            sc.nextLine(); // buang sisa newline sebelum input nama berikutnya
+            sc.nextLine();
         }
 
-        // Rekap per pegawai
         System.out.println("\n===== REKAP PER PEGAWAI =====");
         int[] totalPerHari = new int[5];
 
@@ -195,7 +192,6 @@ public class Pegawai_14 {
             System.out.println("------------------------------");
         }
 
-        // Rekap per hari
         System.out.println("===== TOTAL JAM KERJA PER HARI =====");
         int hariTertinggi = 0;
         for (int j = 0; j < 5; j++) {
@@ -236,12 +232,10 @@ import java.util.Scanner;
 
 public class NilaiMhs14 {
 
-    // NA = 35% Kuis + 15% UTS + 30% UAS + 20% rata-rata Tugas
     public static double hitungNilaiAkhir(double kuis, double uts, double uas, double rataTugas) {
         return 0.35 * kuis + 0.15 * uts + 0.30 * uas + 0.20 * rataTugas;
     }
 
-    // LULUS jika NA > 50
     public static String tentukanStatus(double nilaiAkhir) {
         if (nilaiAkhir > 50) {
             return "LULUS";
@@ -250,7 +244,6 @@ public class NilaiMhs14 {
         }
     }
 
-    // Membaca nilai 0-100 dengan validasi ulang
     public static double inputNilai(Scanner sc, String label) {
         double nilai;
         do {
@@ -288,9 +281,9 @@ public class NilaiMhs14 {
             double na = hitungNilaiAkhir(kuis, uts, uas, rataTugas);
             String status = tentukanStatus(na);
 
-            System.out.println("Nama        : " + nama);
-            System.out.printf("Nilai Akhir : %.2f%n", na);
-            System.out.println("Status      : " + status);
+            System.out.println("Nama: " + nama);
+            System.out.printf("Nilai Akhir: %.2f%n", na);
+            System.out.println("Status: " + status);
             System.out.println("------------------------------");
 
             jumlahMhs++;
@@ -302,12 +295,12 @@ public class NilaiMhs14 {
 
             System.out.print("Tambah mahasiswa? (y/t): ");
             lagi = sc.next();
-            sc.nextLine(); // buang sisa newline sebelum input nama berikutnya
+            sc.nextLine();
         } while (lagi.equalsIgnoreCase("y"));
 
         System.out.println("==============================");
-        System.out.println("Jumlah mahasiswa : " + jumlahMhs);
-        System.out.println("Jumlah lulus     : " + jumlahLulus);
+        System.out.println("Jumlah mahasiswa: " + jumlahMhs);
+        System.out.println("Jumlah lulus: " + jumlahLulus);
         System.out.println("Jumlah tidak lulus: " + jumlahTidakLulus);
 
         sc.close();
@@ -319,8 +312,8 @@ public class NilaiMhs14 {
 
 | Uji | Data Input | Hasil |
 | :-: | :-: | :-: |
-| 1 | Budi Santoso: Kuis 80, UTS 70, UAS 90, Tugas 100, 90, 80, 70, 60 | Rata-rata tugas 80, NA 81.50, LULUS |
-| 2 | Ani: Kuis 20, UTS 30, UAS 40, Tugas 150 (ditolak), 50, 50, 50, 50, 50 | Nilai 150 ditolak, rata-rata tugas 50, NA 33.50, TIDAK LULUS |
+| 1 | Budi Santoso: Kuis 80, UTS 70, UAS 90, Tugas 100, 90, 80, 70, 60 | Nilai Akhir 81.50, LULUS |
+| 2 | Ani: Kuis 20, UTS 30, UAS 40, Tugas 150 (ditolak), 50, 50, 50, 50, 50 | Nilai 150 ditolak, Nilai Akhir 33.50, TIDAK LULUS |
 | 3 | Jawaban "Tambah mahasiswa?" = `t` setelah mahasiswa ke-2 | Jumlah mahasiswa 2, lulus 1, tidak lulus 1 |
 
 #### 2.3.3 Hasil Running / Screenshot Output
