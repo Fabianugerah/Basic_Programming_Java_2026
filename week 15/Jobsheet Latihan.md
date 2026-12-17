@@ -28,7 +28,7 @@ Simpan dengan nama file: **Internet14.java**.
 
 - [x] **Tugas 2: Rekap Jam Kerja Beberapa Pegawai**
 Program menerima jumlah pegawai di awal, lalu nama dan jam kerja hari 1 sampai 5 tiap pegawai ke dalam array 2 dimensi `[jumlah pegawai][5]` (jam harus 0–12). Ditampilkan jam terbanyak per hari dan status LEMBUR (total > 40) untuk tiap pegawai, serta total jam seluruh pegawai per hari dan hari dengan total tertinggi. Memakai function `cariJamTerbanyak` dan `tentukanStatusLembur`.
-Simpan dengan nama file: **Pegawai14.java**.
+Simpan dengan nama file: **Pegawai_14.java**.
 
 - [x] **Tugas 3: Rekap Nilai Mahasiswa Menggunakan Function**
 Program menerima data mahasiswa secara berulang selama dijawab `y` pada pertanyaan "Tambah mahasiswa? (y/t):". Nilai Akhir = 35% Kuis + 15% UTS + 30% UAS + 20% rata-rata Tugas, status LULUS jika NA > 50. Memakai function `hitungNilaiAkhir` dan `tentukanStatus`, lalu menampilkan jumlah mahasiswa, jumlah lulus, dan jumlah tidak lulus.
